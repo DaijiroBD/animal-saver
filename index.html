@@ -2,157 +2,160 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2e5d3a">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#4cc3f0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="アニマルセーバー">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
   <title>アニマルセーバー</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="logo" viewBox="0 0 64 72">
-        <path d="M32 2 L60 12 V34 C60 52 47 64 32 70 C17 64 4 52 4 34 V12 Z" fill="#2f7d47" stroke="#1d4d2c" stroke-width="3"/>
-        <path d="M32 8 L54 16 V34 C54 48 44 58 32 63 C20 58 10 48 10 34 V16 Z" fill="#46a362"/>
-        <ellipse cx="32" cy="44" rx="10" ry="8.5" fill="#fff6dc"/>
-        <ellipse cx="19.5" cy="33" rx="4.6" ry="5.8" fill="#fff6dc" transform="rotate(-18 19.5 33)"/>
-        <ellipse cx="26.5" cy="25.5" rx="4.6" ry="6" fill="#fff6dc" transform="rotate(-6 26.5 25.5)"/>
-        <ellipse cx="37.5" cy="25.5" rx="4.6" ry="6" fill="#fff6dc" transform="rotate(6 37.5 25.5)"/>
-        <ellipse cx="44.5" cy="33" rx="4.6" ry="5.8" fill="#fff6dc" transform="rotate(18 44.5 33)"/>
-      </symbol>
-    </defs>
-  </svg>
+  <div class="app" id="app">
 
-  <div class="app">
-    <header class="topbar">
-      <button class="brand" id="btn-home" type="button" aria-label="タイトルへ">
-        <svg class="brand-logo"><use href="#logo"/></svg>
-        <span class="brand-text"><b>アニマルセーバー</b><small>ANIMAL SAVER</small></span>
-      </button>
-      <div class="top-actions">
-        <div class="chip" id="chip-stars" title="獲得した星"><span class="star">★</span><span id="star-total">0</span></div>
-        <button class="icon-btn" type="button" id="btn-select" aria-label="ステージ選択"><span class="ico">🗺️</span><span class="lbl">ステージ</span></button>
-        <button class="icon-btn" type="button" id="btn-zukan" aria-label="保護図鑑"><span class="ico">📖</span><span class="lbl">図鑑</span></button>
-        <button class="icon-btn" type="button" id="btn-sound" aria-label="サウンド切り替え"><span class="ico" id="sound-ico">🔊</span></button>
-      </div>
-    </header>
-
-    <main>
-      <div class="stage-wrap" id="stage-wrap">
-        <canvas id="stage" aria-label="動物たちが保護区へ向かうコース"></canvas>
-        <div class="vignette" id="vignette"></div>
-        <div class="hud" id="hud">
-          <div class="hud-stage" id="hud-stage"></div>
-        </div>
-        <div class="board" id="board" aria-live="polite"></div>
-        <div class="banner" id="banner"></div>
-        <div class="countdown" id="countdown"></div>
-        <div class="hero" id="hero">
-          <svg class="hero-logo"><use href="#logo"/></svg>
-          <div class="hero-title">
-            <small>RANGER MISSION</small>
-            <h1>アニマルセーバー</h1>
-            <p>密猟者から逃げる動物たちを、保護区で迎えよう</p>
+    <!-- ===== ホーム ===== -->
+    <section class="screen" id="scr-home">
+      <header class="topbar">
+        <div class="player">
+          <div class="lv-badge"><small>Lv</small><b id="p-lv">1</b></div>
+          <div class="p-info">
+            <span class="p-name">レンジャー</span>
+            <span class="xp"><i id="p-xp"></i></span>
           </div>
         </div>
-      </div>
+        <div class="stats">
+          <div class="stat"><span class="i">⭐</span><b id="s-stars">0</b></div>
+          <div class="stat"><span class="i">🐾</span><b id="s-owned">0</b></div>
+          <button class="round-btn" type="button" id="btn-sound" aria-label="サウンド"><span id="sound-ico">🔊</span></button>
+        </div>
+      </header>
 
-      <div class="dock" id="dock">
-        <!-- タイトル -->
-        <section class="panel" id="panel-title">
-          <div class="steps">
-            <div class="step"><span class="step-ico">👀</span><b>見守る</b><p>立ち止まり・追い越しに注目</p></div>
-            <div class="step"><span class="step-ico">👆</span><b>思い出す</b><p>保護区に着いた順にタップ</p></div>
-            <div class="step"><span class="step-ico">🛡️</span><b>保護する</b><p>全問正解で図鑑に登録</p></div>
-          </div>
-          <div class="progress-card">
-            <div class="progress-head"><span>レンジャー記録</span><b id="title-progress-text"></b></div>
-            <div class="bar"><i id="title-progress-bar"></i></div>
-          </div>
-          <div class="actions">
-            <button type="button" class="btn primary big" id="btn-start">はじめる</button>
-            <button type="button" class="btn" id="btn-select2">ステージ選択</button>
-          </div>
-        </section>
-
-        <!-- ステージ紹介 -->
-        <section class="panel hidden" id="panel-intro">
-          <div class="intro-head">
-            <div class="stage-no"><small>STAGE</small><b id="intro-no">1</b></div>
-            <div>
-              <div class="chapter" id="intro-chapter"></div>
-              <div class="chips" id="intro-chips"></div>
+      <div class="views">
+        <!-- ホーム -->
+        <div class="view" id="view-home">
+          <div class="logo">
+            <svg class="logo-mark" viewBox="0 0 64 72" aria-hidden="true">
+              <path d="M32 3 L59 13 V34 C59 52 46 63 32 69 C18 63 5 52 5 34 V13 Z" fill="#ffd23f" stroke="#2b2240" stroke-width="4"/>
+              <path d="M32 10 L52 17 V34 C52 47 43 56 32 61 C21 56 12 47 12 34 V17 Z" fill="#4fc35b"/>
+              <ellipse cx="32" cy="43" rx="9.5" ry="8" fill="#fff"/>
+              <ellipse cx="20.5" cy="33" rx="4.2" ry="5.4" fill="#fff" transform="rotate(-18 20.5 33)"/>
+              <ellipse cx="27" cy="26" rx="4.2" ry="5.6" fill="#fff"/>
+              <ellipse cx="37" cy="26" rx="4.2" ry="5.6" fill="#fff"/>
+              <ellipse cx="43.5" cy="33" rx="4.2" ry="5.4" fill="#fff" transform="rotate(18 43.5 33)"/>
+            </svg>
+            <div class="logo-text">
+              <b>アニマル<br>セーバー</b>
+              <span>ANIMAL SAVER</span>
             </div>
           </div>
-          <div class="news" id="intro-news"></div>
-          <div class="cast">
-            <span class="cast-label">出場する動物</span>
-            <div class="cast-list" id="intro-cast"></div>
-          </div>
-          <div class="actions">
-            <button type="button" class="btn primary big" id="btn-watch">見守る <span class="kbd">Enter</span></button>
-          </div>
-        </section>
 
-        <!-- 見守り中 -->
-        <section class="panel slim hidden" id="panel-watch">
-          <div class="watch-row">
-            <p id="watch-text">👀 保護区に着く順番を覚えよう</p>
-            <div class="legend" id="watch-legend"></div>
-            <button type="button" class="btn small hidden" id="btn-speed">×1</button>
+          <div class="pasture" id="pasture">
+            <div class="pasture-label">ぼくじょう</div>
+            <div class="pond"></div>
+            <div class="pasture-empty" id="pasture-empty">クリアすると<br>どうぶつがやってくる！</div>
           </div>
-        </section>
 
-        <!-- 回答 -->
-        <section class="panel hidden" id="panel-answer">
-          <div class="panel-head">
-            <h2>保護区に着いた順にタップ</h2>
-            <span class="counter" id="answer-counter">0 / 3</span>
+          <div class="play-area">
+            <div class="area-tag" id="home-area"></div>
+            <button class="btn btn-yellow btn-play" type="button" id="btn-play">
+              <span class="play-small">STAGE</span>
+              <span class="play-no" id="home-stage">1</span>
+              <span class="play-go">▶</span>
+            </button>
           </div>
-          <div class="slots" id="slots"></div>
-          <div class="choices" id="choices"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="btn-undo">↩ 1つ戻す</button>
-            <button type="button" class="btn primary" id="btn-check" disabled>答え合わせ</button>
-          </div>
-          <p class="kbd-hint">キーボード：数字キーで選択 ・ Backspaceで戻す ・ Enterで答え合わせ</p>
-        </section>
+        </div>
 
-        <!-- 結果 -->
-        <section class="panel hidden" id="panel-result">
-          <div id="result-body"></div>
-          <div class="actions" id="result-actions"></div>
-        </section>
+        <!-- ステージ -->
+        <div class="view hidden" id="view-map">
+          <div class="map-head">
+            <button class="round-btn arrow" type="button" id="map-prev" aria-label="前のエリア">◀</button>
+            <div class="map-title">
+              <small id="map-no">AREA 1</small>
+              <b id="map-name"></b>
+              <span class="map-stars" id="map-stars"></span>
+            </div>
+            <button class="round-btn arrow" type="button" id="map-next" aria-label="次のエリア">▶</button>
+          </div>
+          <div class="map" id="map">
+            <svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="map-line" fill="none"/></svg>
+          </div>
+        </div>
+
+        <!-- 図鑑 -->
+        <div class="view hidden" id="view-zukan">
+          <div class="zukan-head">
+            <b>どうぶつ図鑑</b>
+            <span class="zukan-count" id="zukan-count">0 / 27</span>
+          </div>
+          <div class="rates">
+            <span class="rate r1">★1 84%</span><span class="rate r2">★2 15%</span><span class="rate r3">★3 1%</span>
+          </div>
+          <div class="zukan-grid" id="zukan-grid"></div>
+        </div>
       </div>
-    </main>
-  </div>
 
-  <!-- ステージ選択 -->
-  <div class="sheet hidden" id="sheet-select" role="dialog" aria-modal="true" aria-labelledby="select-title">
-    <div class="sheet-card">
-      <div class="sheet-head">
-        <h2 id="select-title">🗺️ ステージ選択</h2>
-        <button type="button" class="icon-btn close" data-close aria-label="閉じる">✕</button>
+      <nav class="tabbar">
+        <button type="button" class="tab active" data-tab="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>ホーム</span>
+        </button>
+        <button type="button" class="tab" data-tab="map">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 3 5.5v15L9 18l6 2.5 6-2.5v-15L15 5.5zM9 5.2v10.6M15 7.9v10.5" fill="none" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <span>ステージ</span>
+        </button>
+        <button type="button" class="tab" data-tab="zukan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.5" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="9.3" cy="6.3" rx="2.2" ry="2.9"/><ellipse cx="14.7" cy="6.3" rx="2.2" ry="2.9"/><ellipse cx="18.5" cy="10.5" rx="2.2" ry="2.8"/></svg>
+          <span>どうぶつ</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ===== ゲーム ===== -->
+    <section class="screen hidden" id="scr-game">
+      <div class="g-hud">
+        <button class="round-btn red" type="button" id="btn-quit" aria-label="やめる">✕</button>
+        <div class="g-stage" id="g-stage"></div>
+        <div class="board" id="board"></div>
       </div>
-      <div class="sheet-body" id="select-body"></div>
-      <div class="sheet-foot"><button type="button" class="btn small ghost" id="btn-reset">記録をリセット</button></div>
-    </div>
-  </div>
-
-  <!-- 図鑑 -->
-  <div class="sheet hidden" id="sheet-zukan" role="dialog" aria-modal="true" aria-labelledby="zukan-title">
-    <div class="sheet-card">
-      <div class="sheet-head">
-        <h2 id="zukan-title">📖 保護図鑑 <small id="zukan-count"></small></h2>
-        <button type="button" class="icon-btn close" data-close aria-label="閉じる">✕</button>
+      <div class="g-field" id="g-field">
+        <canvas id="stage"></canvas>
+        <div class="vignette" id="vignette"></div>
+        <div class="countdown" id="countdown"></div>
+        <div class="banner" id="banner"></div>
+        <div class="watch-tip hidden" id="watch-tip"></div>
       </div>
-      <div class="sheet-body"><div class="zukan" id="zukan-grid"></div></div>
-    </div>
-  </div>
 
-  <div class="toasts" id="toasts" aria-live="polite"></div>
+      <div class="overlay hidden" id="ov-intro"><div class="card intro" id="intro-card"></div></div>
+
+      <div class="answer hidden" id="ov-answer">
+        <div class="answer-head">
+          <b>ゴールした順にタップ！</b>
+          <span class="counter" id="answer-counter">0/3</span>
+        </div>
+        <div class="slots" id="slots"></div>
+        <div class="choices" id="choices"></div>
+        <div class="answer-foot">
+          <button class="btn btn-blue small" type="button" id="btn-undo">↩ もどす</button>
+          <button class="btn btn-green small" type="button" id="btn-check" disabled>けってい</button>
+        </div>
+      </div>
+
+      <div class="overlay dim hidden" id="ov-result"><div class="card result" id="result-card"></div></div>
+    </section>
+
+    <!-- どうぶつ詳細 -->
+    <div class="overlay dim hidden" id="ov-detail"><div class="card detail" id="detail-card"></div></div>
+
+    <div class="fx" id="fx"></div>
+    <div class="flash" id="flash"></div>
+  </div>
 
   <script src="js/levels.js"></script>
   <script src="js/game.js"></script>
